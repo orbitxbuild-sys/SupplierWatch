@@ -1,3 +1,4 @@
+from typing import List
 from qdrant_client import QdrantClient
 from app.core.config import settings
 
@@ -28,5 +29,33 @@ class QdrantDBClient:
         except Exception as e:
             print(f"Qdrant Connection Error: {e}")
             return False
+
+    def search_company_embeddings(self, vector: List[float], limit: int = 5) -> List[dict]:
+        """
+        Performs nearest neighbor search in Qdrant collection 'global_supply_chain_buffer'.
+        """
+        client = self.connect()
+        try:
+            results = client.search(
+                collection_name="global_supply_chain_buffer",
+                query_vector=vector,
+                limit=limit
+            )
+            candidates = []
+            for res in results:
+                payload = res.payload or {}
+                candidates.append({
+                    "node_id": payload.get("node_id"),
+                    "canonical_name": payload.get("canonical_name"),
+                    "country": payload.get("country"),
+                    "city": payload.get("city"),
+                    "industry": payload.get("industry"),
+                    "aliases": payload.get("aliases", []),
+                    "score": float(res.score)
+                })
+            return candidates
+        except Exception as e:
+            print(f"Qdrant search_company_embeddings error: {e}")
+            return []
 
 qdrant_db_client = QdrantDBClient()

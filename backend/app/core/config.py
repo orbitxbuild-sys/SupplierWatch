@@ -42,6 +42,11 @@ class Settings(BaseSettings):
     GEMINI_API_KEY: str = "your-gemini-api-key"
     GEMINI_MODEL: str = "gemini-1.5-flash"
 
+    # Groq / Grok Settings
+    GROQ_API_KEY: Optional[str] = None
+    GROQ_MODEL: str = "llama-3.3-70b-versatile"
+    GROK_API_KEY: Optional[str] = None
+
     # News & External APIs
     NEWSAPI_KEY: Optional[str] = None
     GDELT_BASE_URL: str = "https://api.gdeltproject.org/api/v2"
@@ -51,6 +56,7 @@ class Settings(BaseSettings):
     IMPORTYETI_API_KEY: Optional[str] = None
     VOLZA_API_KEY: Optional[str] = None
     OPENCORPORATES_API_KEY: Optional[str] = None
+    UN_COMTRADE_API_KEY: Optional[str] = None
 
     # Communications
     SENDGRID_API_KEY: Optional[str] = None
